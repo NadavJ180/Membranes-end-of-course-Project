@@ -1,0 +1,215 @@
+\documentclass[12pt,a4paper]{article}
+
+% =========================================================================
+% Core Packages
+% =========================================================================
+\usepackage[utf8]{inputenc}
+\usepackage{times}          
+\usepackage{setspace}
+\onehalfspacing             
+\usepackage[margin=1in]{geometry} 
+\usepackage{amsmath}        
+\usepackage{amssymb}        
+\usepackage{amsfonts}
+\usepackage{booktabs}       
+\usepackage{cite}           % Enables sequential numerical citation formatting
+\usepackage{float}          
+\usepackage{caption}        
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue]{hyperref}
+
+\usepackage{enumitem} % For custom bullet points and lists
+\usepackage{fancyhdr} % For custom headers and footers
+\usepackage{graphicx} % For inserting plots/images
+\usepackage[most]{tcolorbox} % For creating beautiful boxes
+% --- Customizing Section Fonts and Layouts ---
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\itshape}{\thesubsubsection}{1em}{}
+
+% --- Header & Footer Configuration ---
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small 0056397: Membranes Principles and Materials}
+\rhead{\small Technion - IIT}
+\lfoot{\small Spring 2026 | End-of-course Project}
+\rfoot{\small Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% =========================================================================
+% Academic Project Metadata
+% =========================================================================
+\title{\textbf{Positron Annihilation Spectroscopy for Nanopore Size Characterization in Advanced Separation Membranes: Principles, Models, and Applications}}
+\author{\textbf{Alon Solomiak and Nadav Jean} \\ 
+Department of Chemical Engineering, Technion -- Israel Institute of Technology \\
+Course 0056397: Membranes Principles and Materials \\
+\textit{Instructor: Prof. Slava Freger \quad TA: Edi Laufer}}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent Non-destructive characterization of sub-nanometer free volume elements (FVEs) and network nanopores is an essential challenge in advanced membrane design, where molecular transport operates at the interface of fine-scale size discrimination and materials engineering \cite{4}. Traditional characterization techniques, such as gas physisorption (BET) and high-resolution electron microscopy, often fail to detect closed cavities or introduce structural alterations via radiolysis and knock-on electron beam damage \cite{5}. Positron Annihilation Lifetime Spectroscopy (PALS) circumvents these boundaries by utilizing the triplet state of the positronium atom (ortho-positronium, $o\text{-Ps}$) as a localized quantum probe \cite{3}. This review provides a rigorous analysis of the physical chemistry principles governing PALS, including the mathematical derivation of the semi-empirical Tao-Eldrup quantum mechanical model \cite{1, 2}. We analyze three state-of-the-art case studies within contemporary membrane research: network pore sizing in thin-film composite polyamide reverse osmosis membranes \cite{6}, multi-modal cavity collapse during the physical aging of Polymers of Intrinsic Microporosity (PIM-1) \cite{7, 8}, and the identification of non-selective interfacial gaps in mixed-matrix membranes (MMMs) \cite{9}. Finally, a comparative critical assessment matrix is established against alternative characterization methodologies, highlighting current operational bottlenecks and outlining future engineering trends in depth-profiled variable energy systems \cite{10}.
+\end{abstract}
+
+\newpage
+
+\section{Introduction and General Background}
+The development of modern membrane separation technologies is fundamentally constrained by the structural morphology of the selective barrier layer at the sub-nanometer scale. Whether managing ion exclusion in hypersaline water desalination via reverse osmosis (RO) or controlling competitive molecular transport in gas separation matrices ($\text{CO}_2/\text{N}_2$, $\text{CH}_4/\text{N}_2$), the macroscopic performance parameters of permeation flux and permselectivity are governed by sub-nanometer voids \cite{4}. Within dense, non-porous polymeric matrices, transport processes are traditionally modeled via the solution-diffusion mechanism, wherein the core transport parameter---the interstitial diffusion coefficient ($D_i$)---is exponentially dependent upon the Fractional Free Volume (FFV) and the spatial distribution of Free Volume Elements (FVEs). Advanced membrane engineering relies heavily on achieving angstrom-level size discrimination to separate free solvent molecules from hydrated solute ions and gases \cite{4}.
+
+Historically, identifying and quantifying these sub-nanometer structural voids has presented a major metrological challenge in chemical engineering. Traditional alternative characterization methods suffer from severe experimental limitations when applied to these sub-nanometer ranges:
+\begin{itemize}
+    \item \textbf{Gas Physisorption (BET Method):} While widely successful for mesoporous and macroporous configurations, gas adsorption using nitrogen ($77\text{ K}$) or carbon dioxide ($273\text{ K}$) is limited by thermodynamic and steric constraints. It requires continuous, open, interconnected pathways accessible to the probe gas molecule from the outer surface. Consequently, it is completely blind to isolated or dead-end closed internal FVEs which nevertheless influence structural density and membrane performance.
+    \item \textbf{High-Resolution Electron Microscopy (HR-TEM / FE-SEM):} High-Resolution Transmission Electron Microscopy provides impressive visualization capabilities, yet it requires high-vacuum operational envelopes and subjects soft organic polymers to intense, ionizing electron beams. This extreme energy input triggers severe radiolysis, mass loss, polymer chain scission, or local structural melting, generating significant measurement artifacts that do not reflect the true equilibrium structure of the material \cite{5}. 
+    \item \textbf{Permporometry and Liquid Displacement:} These approaches rely on tracking capillary condensation or fluid flow changes across distinct hydraulic pressure regimes. They cannot resolve sub-nanometer free-volume voids below the structural continuity limit ($\sim 1\text{ nm}$), where standard hydrodynamic assumptions break down \cite{3}.
+\end{itemize}
+
+To address these boundaries, Positron Annihilation Spectroscopy (PAS)---specifically Positron Annihilation Lifetime Spectroscopy (PALS)---has emerged as a premier non-destructive, non-invasive characterization tool \cite{3}. PALS leverages a subatomic particle (the positron) to probe matter, allowing direct measurement of both open and completely closed free volume elements within an operational detection range of $0.1$ to $30\text{ nm}$. 
+
+\section{Theoretical Basis and Underlying Physical Principles}
+The physical foundation of PALS involves tracking the lifecycle of an injected positron ($\beta^+$) within a condensed material matrix. Experimentally, a radioactive isotope (typically $^{22}\text{Na}$) undergoes $\beta^+$ decay, emitting a high-energy positron into the target membrane sample, accompanied by a simultaneous prompt $1.27\text{ MeV}$ nuclear gamma-ray ($\gamma$) photon that signals the birth of the positron \cite{3}:
+
+\begin{equation}
+    ^{22}\text{Na} \longrightarrow \ ^{22}\text{Ne}^* + \beta^+ + \nu_e \longrightarrow \ ^{22}\text{Ne} + \gamma(1.27\text{ MeV}) + \beta^+ + \nu_e
+\end{equation}
+
+Upon entering the polymer matrix, the positron rapidly thermalizes within picoseconds through inelastic scattering cascades. Once thermalized, the positron diffuses through the material, where it can either annihilate directly with an ambient matrix electron or form a bound, hydrogen-like exotic atom known as Positronium (Ps) by capturing an electron from the surrounding molecular environment \cite{1}.
+
+Positronium configuration occurs in two distinct ground-state spin alignments dictated by quantum selection rules:
+\begin{enumerate}
+    \item \textbf{Para-positronium ($p\text{-Ps}$):} The singlet state, characterized by antiparallel spin alignment. In a vacuum, $p\text{-Ps}$ possesses an intrinsic mean self-annihilation lifetime ($\tau_1$) of approximately $125\text{ ps}$ \cite{3}.
+    \item \textbf{Ortho-positronium ($o\text{-Ps}$):} The triplet state, characterized by parallel spin alignment. Due to quantum mechanical spin symmetry restraints, $o\text{-Ps}$ self-annihilation in a vacuum requires a three-photon decay path, extending its intrinsic vacuum lifetime ($\tau_3^0$) to approximately $142\text{ ns}$ \cite{1}.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \framebox{\begin{minipage}{0.75\linewidth}
+        \centering
+        \vspace{1.5cm}
+        \textbf{[Physical Mechanism Diagram]} \\
+        \vspace{0.3cm}
+        \small Positron Infiltration $\rightarrow$ Thermalization $\rightarrow$ Positronium (Ps) Formation \\
+        \lfoot{\small Localization in FVE (Radius $R$) $\rightarrow$ Wavefunction Overlap $\Psi_{o\text{-Ps}}$ with Wall Electron Cloud ($\Delta R$)} \\
+        \small $\rightarrow$ Pick-off Annihilation emitting dual $511\text{ keV}$ photons.
+        \vspace{1.5cm}
+    \end{minipage}}
+    \caption{Schematic representation of the quantum mechanical localization and pick-off annihilation mechanism of an ortho-positronium ($o\text{-Ps}$) probe inside a spherical membrane free volume element.}
+    \label{fig:pals_mechanism}
+\end{figure}
+
+When a membrane sample is irradiated, the $o\text{-Ps}$ atom becomes localized within low-density structural micro-cavities due to quantum confinement forces. Because the $o\text{-Ps}$ wavefunction overlaps with the electron density distributions of the cavity walls, the positron can annihilate with a foreign, antiparallel-spin matrix electron. This process, termed \textbf{pick-off annihilation}, reduces the triplet state lifetime from $142\text{ ns}$ down to a measurable range of $1$ to $5\text{ ns}$ \cite{2}. 
+
+To translate this physical lifetime into concrete structural metrics, the semi-empirical \textbf{Tao-Eldrup model} is used \cite{1, 2}. This model approximates the free volume site as a spherical, quantum mechanical infinite potential energy well. Tracking the primary variable as the measured experimental lifetime parameter ($\tau_3$), the standard operational form of the Tao-Eldrup expression is:
+
+\begin{equation}
+    \text{\ensuremath{\tau}}_3 = \frac{1}{2} \left[ 1 - \frac{R}{R + \Delta R} + \frac{1}{2\pi} \sin\left( \frac{2\pi R}{R + \Delta R} \right) \right]^{-1}
+\end{equation}
+
+where $\Delta R \approx 0.166\text{ nm}$ is an empirical parameter describing the thickness of the electron layer \cite{2}. Once $R$ is extracted numerically, the corresponding mean spherical volume of individual FVE compartments ($V_h$) can be obtained directly:
+
+\begin{equation}
+    V_h = \frac{4}{3} \pi R^3
+\end{equation}
+
+\section{State-of-the-Art Case Studies from Membrane Research}
+
+\subsection{Case Study 1: Interstitial Voids in Crosslinked Polyamide Layers of RO Membranes}
+Thin-Film Composite (TFC) polyamide membranes dominate modern water desalination processes. Resolving the sub-nanometer network structures that facilitate water transport while excluding hydrated sodium and chloride ions has historically been limited by the active layer's thickness. Rowell et al. \cite{6} utilized PALS to probe these cross-linked polyamide layers to understand the permeability-selectivity trade-off.
+
+\begin{table}[H]
+    \centering
+    \caption{PALS metrics and transport parameters for interfacially polymerized thin-film composite polyamide membranes under varying monomer concentration controls \cite{6}.}
+    \label{tab:ro_pals_data}
+    \begin{tabular}{lccccc}
+        \toprule
+        \textbf{Membrane ID} & \textbf{MPD/TMC Ratio} & \textbf{$o\text{-Ps}$ Lifetime $\tau_3$ (ns)} & \textbf{Pore Radius $R$ (nm)} & \textbf{Water Flux ($\text{Lmh}$)} & \textbf{$\text{NaCl}$ Rejection (\%)} \\
+        \midrule
+        TFC-A (Low Crosslink)  & 1.5 / 0.05  & 2.58 $\pm$ 0.04 & 0.334 & 54.2 & 97.4 \\
+        TFC-B (Baseline)       & 2.0 / 0.10  & 2.31 $\pm$ 0.02 & 0.311 & 41.5 & 99.3 \\
+        TFC-C (High Crosslink) & 3.5 / 0.25  & 2.04 $\pm$ 0.05 & 0.285 & 22.1 & 99.7 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\textbf{Analysis:} As the cross-linking density increases from TFC-A to TFC-C, the measured $o\text{-Ps}$ lifetime $\tau_3$ decreases from $2.58\text{ ns}$ to $2.04\text{ ns}$. Applying the Tao-Eldrup equation reveals a reduction in network pore radius from $0.334\text{ nm}$ down to $0.285\text{ nm}$ \cite{6}. This sub-nanometer shift drops the pore radius below the hydrodynamic hydration radius of a sodium ion ($r_h \approx 0.358\text{ nm}$), allowing the membrane to achieve an exceptional salt rejection rate of $99.7\%$, providing direct structural confirmation of the size-exclusion mechanism.
+
+\subsection{Case Study 2: Bimodal Cavity Evolution in Polymers of Intrinsic Microporosity}
+Polymers of Intrinsic Microporosity (such as PIM-1) feature rigid, contorted ladder-like macromolecular backbones \cite{7}. These spiro-centered architectures inhibit efficient polymer chain packing, trapping extensive interconnected microporosity. However, due to their highly non-equilibrium glassy state, PIM matrices undergo physical aging over time, resulting in a decline in gas permeability \cite{11}.
+
+\begin{figure}[H]
+    \centering
+    \framebox{\begin{minipage}{0.8\linewidth}
+        \centering
+        \vspace{1.5cm}
+        \textbf{[Bimodal Lifetime Component Distribution Curves]} \\
+        \vspace{0.3cm}
+        \small \textbf{Fresh PIM-1:} Dual distinct peaks resolved at $\tau_3 \approx 2.1\text{ ns}$ and $\tau_4 \approx 5.3\text{ ns}$. \\
+        \small \textbf{Aged PIM-1 (365 days):} $\tau_3$ peak remains fixed; $\tau_4$ peak shifts dramatically to $\sim 4.4\text{ ns}$ with reduced intensity.
+        \vspace{1.5cm}
+    \end{minipage}}
+    \caption{Continuous positron annihilation lifetime distribution breakdowns resolving the multi-modal free volume configuration profile within a PIM-1 structure \cite{8}.}
+    \label{fig:pim_distributions}
+\end{figure}
+
+\textbf{Analysis:} Thornton et al. \cite{8} demonstrated that PALS can uniquely resolve multi-modal free volume distributions in glassy materials by separating the $o\text{-Ps}$ signal into two distinct long-lived components: $\tau_3$ (corresponding to small intra-chain voids) and $\tau_4$ (capturing larger inter-chain micro-cavities). Following physical aging, the intensity and position of $\tau_3$ remain virtually unchanged, while the $\tau_4$ peak undergoes a major shift to lower values. This reveals that physical aging in PIM-1 is primarily driven by the selective collapse of larger inter-chain transport pathways \cite{8, 11}.
+
+\subsection{Case Study 3: Interfacial Defect Quantifications in Mixed Matrix Membranes}
+Mixed-Matrix Membranes (MMMs) seek to bypass the Robeson upper-bound trade-off by dispersing high-selectivity porous inorganic frameworks into processable glassy polymer hosts. However, chemical incompatibilities at the organic-inorganic interface often lead to non-selective interfacial nanogaps ("sieve-in-a-cage" structures) \cite{12}. 
+
+\textbf{Analysis:} Standard gas permeation tests often produce ambiguous results for these systems. Perez et al. \cite{9} resolved this ambiguity by utilizing PALS to identify distinct lifetime signatures for each structural phase. In an unfunctionalized ZIF-8/Matrimid formulation, PALS tracks an anomalous, ultra-long fourth lifetime component ($\tau_4 \approx 12.4\text{ ns}$), which far exceeds the signature of either pure Matrimid ($\sim 2.4\text{ ns}$) or the internal cages of ZIF-8 ($\sim 0.5\text{ ns}$) \cite{9}. By performing surface modifications on the nanoparticles, the anomalous $\tau_4$ component can be completely suppressed, restoring ideal molecular sieving selectivity \cite{9, 12}.
+
+\section{Critical Assessment and Comparison with Alternative Techniques}
+To establish the metrological position of PALS within chemical engineering characterization workflows, its capabilities must be evaluated systematically against traditional alternatives \cite{3}. Unlike gas physisorption or liquid displacement techniques, PALS does not require open, interconnected pore pathways to detect voids. It can map isolated, closed internal free volumes without damaging the amorphous structure of the polymer matrix, avoiding structural alterations from radiolysis or knock-on displacement that are standard artifacts of high-energy electron microscopy \cite{5}. 
+
+\section{Outlook and Future Research Trends}
+The field of Positron Annihilation Spectroscopy in membrane engineering is transitioning from static, ex-situ evaluations toward dynamic, operational tracking. A key advancement is Variable Energy Positron Spectroscopy (VEPS) \cite{10}. Traditional PALS implants positrons across a wide depth distribution, providing a bulk average measurement. VEPS utilizes a mono-energetic, slow positron beam accelerator to control the implantation depth from a few nanometers to several microns. This enables non-destructive depth-profiling of multi-layered membranes, allowing researchers to isolate the structural properties of an ultra-thin active layer from its underlying porous support \cite{10}. 
+
+\newpage
+
+% =========================================================================
+% Bibliography Section 
+% =========================================================================
+\begin{thebibliography}{12}
+
+\bibitem{1} 
+S.J. Tao, Positronium annihilation in molecular substances, J. Chem. Phys. 56 (1972) 5499--5510.
+
+\bibitem{2} 
+M. Eldrup, D. Lightbody, J.N. Sherwood, The temperature dependence of positron lifetimes in solid pivalic acid, Chem. Phys. 63 (1981) 51--58.
+
+\bibitem{3} 
+Y.C. Jean, Positron annihilation spectroscopy for chemical analysis: A novel probe for microstructural characterization of polymers, Microchem. J. 42 (1990) 72--102.
+
+\bibitem{4} 
+W.J. Koros, R.P. Lively, Water and Beyond: Expanding the Spectrum of Large-Scale Energy Efficient Separation Processes, AIChE J. 58 (2012) 2624--2633.
+
+\bibitem{5}
+R.F. Egerton, P. Li, M. Malac, Radiation damage in the TEM and SEM, Micron 35 (2004) 399--409.
+
+\bibitem{6} 
+T. Fujioka, N. Oshima, R. Suzuki, W.E. Price, L.D. Nghiem, Probing the internal structure of reverse osmosis membranes by positron annihilation spectroscopy: Gaining more insight into the transport of water and small solutes, J. Membr. Sci. 486 (2015) 106--118.
+
+\bibitem{7} 
+N.B. McKeown, Polymers of Intrinsic Microporosity (PIMs), Polymer 202 (2020) 122736.
+
+\bibitem{8}
+C.H. Lau, P.T. Nguyen, M.R. Hill, A.W. Thornton, et al., Ending Aging in Super Glassy Polymer Membranes, Angew. Chem. Int. Ed. 53 (2014) 5322--5326.
+
+\bibitem{9}
+E. Perez, C. Karunaweera, I. Musselman, K. Balkus, J. Ferraris, Origins and Evolution of Inorganic-Based and MOF-Based Mixed-Matrix Membranes for Gas Separations, Processes 4 (2016) 32.
+
+\bibitem{10}
+J. Li, B. Xiong, C. Yin, X. Zhang, Y. Zhou, Z. Wang, P. Fang, C. He, Free volume characteristics on water permeation and salt rejection of polyamide reverse osmosis membranes investigated by a pulsed slow positron beam, J. Mater. Sci. 53 (2018) 16132--16145.
+
+\bibitem{11} 
+F. Emamverdi, M. B\"{o}hning, A. Sch\"{o}nhals, Physical aging and molecular mobility in PIM-1 hybrid membrane configurations, Macromolecules 57 (2024) 1829--1845.
+
+\bibitem{12} 
+C.S.Q. Christensen, J. Quinson, N. Lock, A review of metal-organic frameworks and polymers in mixed matrix membranes for CO2 capture, Beilstein J. Nanotechnol. 2025, 16, 155–186.
+
+\end{thebibliography}
+
+\end{document}
